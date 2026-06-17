@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>SK Success Team</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<style>
+:root{
+  --bg:#0b1020;--card:#11182d;--glass:rgba(255,255,255,.08);--text:#f8fafc;--muted:#a8b3cf;
+  --accent:#7c3aed;--accent2:#06b6d4;--hot:#f43f5e;--green:#22c55e;--amber:#f59e0b;--white:#ffffff;
+  --shadow:0 18px 45px rgba(0,0,0,.35);--radius:22px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:radial-gradient(circle at top left,#312e81,transparent 34%),radial-gradient(circle at top right,#155e75,transparent 34%),linear-gradient(135deg,#070b18,#10172a);color:var(--text);padding-bottom:86px;min-height:100vh}button,input,select,textarea{font-family:inherit}button{cursor:pointer;border:none}.app{max-width:1050px;margin:0 auto;padding:14px}.hero{position:sticky;top:0;z-index:10;margin:-14px -14px 12px;padding:14px;background:rgba(7,11,24,.84);backdrop-filter:blur(15px);border-bottom:1px solid rgba(255,255,255,.08)}.heroTop{display:flex;gap:10px;align-items:center;justify-content:space-between}.brand{display:flex;gap:10px;align-items:center}.logo{width:46px;height:46px;border-radius:16px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:900;box-shadow:0 10px 28px rgba(124,58,237,.45)}h1{font-family:'Space Grotesk';font-size:21px;margin:0}.sub{font-size:12px;color:var(--muted);margin-top:1px}.pill{font-size:12px;background:rgba(255,255,255,.1);padding:8px 10px;border-radius:999px;color:#dbeafe}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.stat{background:var(--glass);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:10px}.stat b{font-size:20px;display:block}.stat span{font-size:11px;color:var(--muted)}.tabs{position:fixed;bottom:0;left:0;right:0;z-index:20;background:rgba(7,11,24,.92);backdrop-filter:blur(18px);border-top:1px solid rgba(255,255,255,.1);display:grid;grid-template-columns:repeat(3,1fr);padding:8px;gap:8px}.tab{border-radius:18px;padding:10px 5px;background:transparent;color:var(--muted);font-weight:800;font-size:12px}.tab.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;box-shadow:0 10px 22px rgba(6,182,212,.25)}.page{display:none}.page.active{display:block}.card{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.055));border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;margin-bottom:12px}.cardTitle{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.cardTitle h2{font-size:17px;margin:0;font-family:'Space Grotesk'}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:12px;color:var(--muted);font-weight:700}.field input,.field select,.field textarea{width:100%;border:1px solid rgba(255,255,255,.12);background:rgba(15,23,42,.78);color:white;border-radius:14px;padding:12px;outline:none}.field textarea{min-height:74px;resize:vertical}.btnRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.btn{border-radius:14px;padding:11px 13px;font-weight:900;color:white;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.12)}.primary{background:linear-gradient(135deg,var(--accent),var(--accent2))}.danger{background:linear-gradient(135deg,#e11d48,#fb7185)}.good{background:linear-gradient(135deg,#16a34a,#22c55e)}.warn{background:linear-gradient(135deg,#d97706,#fbbf24);color:#171717}.mini{font-size:11px;padding:8px 10px;border-radius:12px}.search{margin-bottom:10px}.list{display:grid;gap:10px}.person{border-radius:20px;padding:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.08)}.person.white{background:#ffffff;color:#111827}.person.yellow{background:linear-gradient(135deg,#fde68a,#facc15);color:#111827}.person.green{background:linear-gradient(135deg,#bbf7d0,#22c55e);color:#052e16}.person.red{background:linear-gradient(135deg,#fecdd3,#fb7185);color:#3f0713}.pTop{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.name{font-weight:900;font-size:16px}.meta{font-size:12px;opacity:.78;margin-top:2px;line-height:1.45}.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.badge{border-radius:999px;padding:5px 8px;font-size:11px;font-weight:900;background:rgba(0,0,0,.12)}.person.white .badge,.person.yellow .badge{background:rgba(0,0,0,.1)}.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.actions button{flex:1;min-width:70px}.switch{display:flex;background:rgba(255,255,255,.09);padding:4px;border-radius:16px;gap:4px}.switch button{flex:1;background:transparent;color:var(--muted);padding:10px;border-radius:13px;font-weight:900}.switch button.on{background:white;color:#111827}.hide{display:none!important}.empty{text-align:center;color:var(--muted);padding:18px}.hint{font-size:12px;color:var(--muted);line-height:1.5}.toast{position:fixed;top:92px;left:50%;transform:translateX(-50%);z-index:40;background:#fff;color:#111827;padding:11px 14px;border-radius:999px;font-weight:900;box-shadow:var(--shadow);display:none}.toast.show{display:block}.modal{position:fixed;inset:0;background:rgba(0,0,0,.68);z-index:50;display:none;align-items:flex-end}.modal.show{display:flex}.modalBox{background:#10172a;border:1px solid rgba(255,255,255,.12);border-radius:26px 26px 0 0;padding:15px;width:100%;max-height:88vh;overflow:auto}.sectionLabel{font-size:13px;color:#c4b5fd;font-weight:900;margin:12px 0 8px}.smallTable{width:100%;border-collapse:collapse;font-size:12px}.smallTable th,.smallTable td{border-bottom:1px solid rgba(255,255,255,.1);padding:9px;text-align:left}.smallTable th{color:#c4b5fd}@media(min-width:760px){.tabs{left:50%;transform:translateX(-50%);max-width:760px;border-radius:28px 28px 0 0}.modal{align-items:center;justify-content:center}.modalBox{max-width:650px;border-radius:28px}.gridMobile{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hero{border-radius:0 0 26px 26px}.app{padding:18px}.hero{margin:-18px -18px 14px;padding:18px}}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+<div class="app">
+<header class="hero">
+  <div class="heroTop">
+    <div class="brand"><div class="logo">SK</div><div><h1>SK Success Team</h1><div class="sub">Recruitment • Commitments • Advisor Prospects</div></div></div>
+    <div class="pill" id="todayText"></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="stCandidates">0</b><span>Candidates</span></div>
+    <div class="stat"><b id="stNop">0</b><span>Month NOP</span></div>
+    <div class="stat"><b id="stPremium">₹0</b><span>Month Premium</span></div>
+  </div>
+</header>
+
+<section id="page-db" class="page active">
+  <div class="card">
+    <div class="cardTitle"><h2>1. Database Update</h2><button class="btn mini" onclick="openHelp()">Guide</button></div>
+    <div class="switch"><button id="manualBtn" class="on" onclick="setDbMode('manual')">Manual Entry</button><button id="excelBtn" onclick="setDbMode('excel')">Upload Excel</button></div>
+    <div id="manualBox">
+      <div class="gridMobile">
+        <div class="field"><label>Candidate / Advisor Name</label><input id="cName" placeholder="Enter name"></div>
+        <div class="field"><label>Mobile / WhatsApp</label><input id="cMobile" inputmode="numeric" placeholder="10 digit number"></div>
+        <div class="field"><label>Age</label><input id="cAge" inputmode="numeric" placeholder="Age"></div>
+        <div class="field"><label>Agency Code</label><input id="cCode" placeholder="Optional"></div>
+        <div class="field"><label>Status Colour</label><select id="cStatus"><option value="added">White - Added</option><option value="contacted">Yellow - Contacted / URN generated</option><option value="recruited">Green - Recruited</option><option value="dropout">Red - Follow up / Dropout risk</option></select></div>
+        <div class="field"><label>Remarks</label><input id="cRemarks" placeholder="Source, area, note"></div>
+      </div>
+      <div class="btnRow"><button class="btn primary" onclick="saveCandidate()">Save Candidate</button><button class="btn" onclick="clearCandidateForm()">Clear</button></div>
+    </div>
+    <div id="excelBox" class="hide">
+      <p class="hint">Upload Excel with columns like Name, Mobile, Age, Agency Code, Status, Remarks. Missing status will be treated as White - Added.</p>
+      <input type="file" id="excelFile" accept=".xlsx,.xls,.csv" class="btn" style="width:100%" onchange="importExcel(event)">
+    </div>
+  </div>
+  <div class="card">
+    <div class="cardTitle"><h2>Candidate Database</h2></div>
+    <input class="field search" id="dbSearch" placeholder="Search name, mobile, code" oninput="renderAll()" style="width:100%;border:1px solid rgba(255,255,255,.12);background:rgba(15,23,42,.78);color:white;border-radius:14px;padding:12px;outline:none">
+    <div class="btnRow"><button class="btn good" onclick="exportCandidatesExcel()">Export Database Excel</button><button class="btn" onclick="exportCandidatesPDF()">Export Database PDF</button></div>
+    <div id="candidateList" class="list"></div>
+  </div>
+</section>
+
+<section id="page-progress" class="page">
+  <div class="card">
+    <div class="cardTitle"><h2>2. Daily Progress & Commitments</h2></div>
+    <p class="hint">Format: Serial No • Agency Code • Advisor Name • Policy Commitment • Premium Commitment • Today NOP • Today Premium. Use this at 9:00 PM daily.</p>
+    <div class="btnRow"><button class="btn primary" onclick="openProgressModal()">Add / Update Progress</button><button class="btn good" onclick="exportProgressExcel()">Export Progress Excel</button><button class="btn" onclick="exportProgressPDF()">Export Progress PDF</button></div>
+  </div>
+  <div class="card"><div id="progressList" class="list"></div></div>
+</section>
+
+<section id="page-prospects" class="page">
+  <div class="card">
+    <div class="cardTitle"><h2>3. Advisor Prospects</h2></div>
+    <p class="hint">For every recruited advisor, add 20 names with mobile numbers. This becomes your field follow-up list.</p>
+    <div class="gridMobile">
+      <div class="field"><label>Select Advisor</label><select id="pAdvisor"></select></div>
+      <div class="field"><label>Prospect Name</label><input id="pName" placeholder="Prospect name"></div>
+      <div class="field"><label>Prospect Mobile</label><input id="pMobile" inputmode="numeric" placeholder="Mobile number"></div>
+      <div class="field"><label>Status</label><select id="pStatus"><option>Fresh</option><option>Called</option><option>Appointment</option><option>Converted</option><option>Not Interested</option></select></div>
+      <div class="field"><label>Remarks</label><input id="pRemarks" placeholder="Need, family, income, follow-up"></div>
+    </div>
+    <div class="btnRow"><button class="btn primary" onclick="saveProspect()">Save Prospect</button><button class="btn good" onclick="exportProspectsExcel()">Export Prospects Excel</button><button class="btn" onclick="exportProspectsPDF()">Export Prospects PDF</button></div>
+  </div>
+  <div class="card"><div id="prospectList" class="list"></div></div>
+</section>
+</div>
+
+<nav class="tabs"><button class="tab active" onclick="showPage('db',this)">Database</button><button class="tab" onclick="showPage('progress',this)">Progress</button><button class="tab" onclick="showPage('prospects',this)">Prospects</button></nav>
+
+<div class="modal" id="progressModal"><div class="modalBox"><div class="cardTitle"><h2>Update Daily Progress</h2><button class="btn mini danger" onclick="closeModal('progressModal')">Close</button></div>
+  <div class="field"><label>Select Advisor / Candidate</label><select id="prCandidate"></select></div>
+  <div class="grid">
+    <div class="field"><label>Policy Commitment</label><input id="prCommitNop" inputmode="numeric" placeholder="Monthly commitment"></div>
+    <div class="field"><label>Premium Commitment</label><input id="prCommitPrem" inputmode="numeric" placeholder="Monthly premium"></div>
+    <div class="field"><label>Today NOP</label><input id="prTodayNop" inputmode="numeric" placeholder="Today policies"></div>
+    <div class="field"><label>Today Premium</label><input id="prTodayPrem" inputmode="numeric" placeholder="Today premium"></div>
+  </div>
+  <div class="field"><label>Today Remarks</label><textarea id="prRemarks" placeholder="9 PM update note"></textarea></div>
+  <div class="btnRow"><button class="btn primary" onclick="saveProgress()">Save Progress</button><button class="btn good" onclick="saveProgress(true)">Save & WhatsApp</button></div>
+</div></div>
+
+<div class="modal" id="helpModal"><div class="modalBox"><div class="cardTitle"><h2>Colour Meaning</h2><button class="btn mini danger" onclick="closeModal('helpModal')">Close</button></div>
+<table class="smallTable"><tr><th>Colour</th><th>Meaning</th></tr><tr><td>White</td><td>Candidate added only</td></tr><tr><td>Yellow</td><td>Connected / URN generated / active follow-up</td></tr><tr><td>Green</td><td>Recruited / productive</td></tr><tr><td>Red</td><td>Dropout risk / not responding</td></tr></table>
+<p class="hint">All data is saved in your mobile browser storage. Install using Web to App or Chrome “Add to Home screen”.</p></div></div>
+
+<script>
+const STORE='sk_success_team_v1';
+let data=JSON.parse(localStorage.getItem(STORE)||'{"candidates":[],"progress":[],"prospects":[]}');
+let editCandidateId=null, editProspectId=null;
+const rupee=n=>'₹'+(Number(n||0).toLocaleString('en-IN'));
+const todayISO=()=>new Date().toISOString().slice(0,10);
+const save=()=>{localStorage.setItem(STORE,JSON.stringify(data));renderAll();};
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1800)}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function showPage(p,btn){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('page-'+p).classList.add('active');document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));btn.classList.add('active');renderAll()}
+function setDbMode(m){manualBox.classList.toggle('hide',m!=='manual');excelBox.classList.toggle('hide',m!=='excel');manualBtn.classList.toggle('on',m==='manual');excelBtn.classList.toggle('on',m==='excel')}
+function normStatus(s){s=(s||'added').toString().toLowerCase(); if(s.includes('yellow')||s.includes('urn')||s.includes('contact'))return 'contacted'; if(s.includes('green')||s.includes('recruit'))return 'recruited'; if(s.includes('red')||s.includes('drop'))return 'dropout'; return s}
+function statusClass(s){return {added:'white',contacted:'yellow',recruited:'green',dropout:'red'}[normStatus(s)]||'white'}
+function statusText(s){return {added:'White - Added',contacted:'Yellow - Connected / URN',recruited:'Green - Recruited',dropout:'Red - Follow-up Risk'}[normStatus(s)]||'White - Added'}
+function saveCandidate(){const name=cName.value.trim(); if(!name)return toast('Name required'); const obj={id:editCandidateId||uid(),name,mobile:cMobile.value.trim(),age:cAge.value.trim(),code:cCode.value.trim(),status:cStatus.value,remarks:cRemarks.value.trim(),created:todayISO()}; if(editCandidateId){data.candidates=data.candidates.map(x=>x.id===editCandidateId?{...x,...obj}:x);editCandidateId=null}else data.candidates.push(obj); clearCandidateForm();save();toast('Candidate saved')}
+function clearCandidateForm(){['cName','cMobile','cAge','cCode','cRemarks'].forEach(id=>document.getElementById(id).value='');cStatus.value='added';editCandidateId=null}
+function editCandidate(id){const x=data.candidates.find(a=>a.id===id); if(!x)return; editCandidateId=id;cName.value=x.name;cMobile.value=x.mobile||'';cAge.value=x.age||'';cCode.value=x.code||'';cStatus.value=normStatus(x.status);cRemarks.value=x.remarks||'';window.scrollTo({top:0,behavior:'smooth'})}
+function delCandidate(id){if(confirm('Delete this candidate?')){data.candidates=data.candidates.filter(x=>x.id!==id);data.progress=data.progress.filter(x=>x.candidateId!==id);save()}}
+function waCandidate(id){const x=data.candidates.find(a=>a.id===id); if(!x)return; const msg=`Vanakkam ${x.name},\n\nWelcome to SK Success Team recruitment follow-up. Kindly update your commitment and next action.\n\nStatus: ${statusText(x.status)}\nRemarks: ${x.remarks||'-'}\n\nBest wishes.`; openWA(x.mobile,msg)}
+function importExcel(e){const f=e.target.files[0]; if(!f)return; const r=new FileReader(); r.onload=ev=>{const wb=XLSX.read(ev.target.result,{type:'binary'}); const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''}); rows.forEach(row=>{const keys=Object.keys(row); const get=(names)=>{for(const n of names){const k=keys.find(k=>k.toLowerCase().replace(/\s/g,'').includes(n)); if(k)return row[k]}return ''}; const name=get(['name','candidate','advisor']); if(name)data.candidates.push({id:uid(),name:String(name).trim(),mobile:String(get(['mobile','phone','whatsapp'])).trim(),age:String(get(['age'])).trim(),code:String(get(['agencycode','code'])).trim(),status:normStatus(get(['status','colour','color'])),remarks:String(get(['remarks','remark','note'])).trim(),created:todayISO()})}); save(); toast(rows.length+' rows imported'); e.target.value='';}; r.readAsBinaryString(f)}
+function openProgressModal(){fillCandidateSelects();document.getElementById('progressModal').classList.add('show')}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+function openHelp(){helpModal.classList.add('show')}
+function saveProgress(andWa=false){const cid=prCandidate.value; const c=data.candidates.find(x=>x.id===cid); if(!c)return toast('Select advisor'); const rec={id:uid(),candidateId:cid,date:todayISO(),commitNop:+prCommitNop.value||0,commitPrem:+prCommitPrem.value||0,todayNop:+prTodayNop.value||0,todayPrem:+prTodayPrem.value||0,remarks:prRemarks.value.trim()}; data.progress.push(rec); save(); if(andWa)waProgress(rec.id); ['prCommitNop','prCommitPrem','prTodayNop','prTodayPrem','prRemarks'].forEach(id=>document.getElementById(id).value=''); closeModal('progressModal'); toast('Progress saved')}
+function candidateProgress(cid){const arr=data.progress.filter(p=>p.candidateId===cid); return {nop:arr.reduce((s,x)=>s+(+x.todayNop||0),0),prem:arr.reduce((s,x)=>s+(+x.todayPrem||0),0),last:arr[arr.length-1]}}
+function waProgress(pid){const p=data.progress.find(x=>x.id===pid); if(!p)return; const c=data.candidates.find(x=>x.id===p.candidateId); const sum=candidateProgress(c.id); const msg=`Good Evening ${c.name},\n\nToday's SK Success Team Progress Update\n\nAgency Code: ${c.code||'-'}\nPolicy Commitment: ${p.commitNop}\nPremium Commitment: ${rupee(p.commitPrem)}\nToday NOP: ${p.todayNop}\nToday Premium: ${rupee(p.todayPrem)}\nMonthly Total NOP: ${sum.nop}\nMonthly Total Premium: ${rupee(sum.prem)}\nRemarks: ${p.remarks||'-'}\n\nTomorrow, let us improve one step more. Best wishes.`; openWA(c.mobile,msg)}
+function saveProspect(){const advisorId=pAdvisor.value; if(!advisorId)return toast('Select advisor'); const obj={id:editProspectId||uid(),advisorId,name:pName.value.trim(),mobile:pMobile.value.trim(),status:pStatus.value,remarks:pRemarks.value.trim(),date:todayISO()}; if(!obj.name)return toast('Prospect name required'); if(editProspectId){data.prospects=data.prospects.map(x=>x.id===editProspectId?obj:x);editProspectId=null}else data.prospects.push(obj); ['pName','pMobile','pRemarks'].forEach(id=>document.getElementById(id).value=''); save();toast('Prospect saved')}
+function editProspect(id){const x=data.prospects.find(p=>p.id===id); if(!x)return; editProspectId=id;pAdvisor.value=x.advisorId;pName.value=x.name;pMobile.value=x.mobile;pStatus.value=x.status;pRemarks.value=x.remarks||'';}
+function delProspect(id){if(confirm('Delete prospect?')){data.prospects=data.prospects.filter(x=>x.id!==id);save()}}
+function waProspect(id){const p=data.prospects.find(x=>x.id===id); if(!p)return; const a=data.candidates.find(x=>x.id===p.advisorId); const msg=`Vanakkam ${p.name},\n\nI am contacting you through ${a?a.name:'our advisor'} from SK Success Team. We would like to explain a useful LIC planning opportunity for your family. Kindly share a convenient time.\n\nThank you.`; openWA(p.mobile,msg)}
+function openWA(m,msg){let phone=(m||'').replace(/\D/g,''); if(phone.length===10)phone='91'+phone; window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`,'_blank')}
+function fillCandidateSelects(){const opts=data.candidates.map(c=>`<option value="${c.id}">${c.code?c.code+' - ':''}${c.name}</option>`).join(''); prCandidate.innerHTML=opts;pAdvisor.innerHTML=opts}
+function renderAll(){todayText.textContent=new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short'}); const q=(dbSearch?.value||'').toLowerCase(); let list=data.candidates.filter(c=>[c.name,c.mobile,c.code,c.remarks].join(' ').toLowerCase().includes(q)); candidateList.innerHTML=list.length?list.map((c,i)=>`<div class="person ${statusClass(c.status)}"><div class="pTop"><div><div class="name">${i+1}. ${c.code?c.code+' - ':''}${c.name}</div><div class="meta">Mobile: ${c.mobile||'-'} • Age: ${c.age||'-'}<br>${c.remarks||''}</div></div><span class="badge">${statusText(c.status)}</span></div><div class="actions"><button class="btn mini" onclick="editCandidate('${c.id}')">Edit</button><button class="btn mini good" onclick="waCandidate('${c.id}')">WhatsApp</button><button class="btn mini danger" onclick="delCandidate('${c.id}')">Delete</button></div></div>`).join(''):'<div class="empty">No candidates added yet.</div>';
+ progressList.innerHTML=data.candidates.length?data.candidates.map((c,i)=>{const s=candidateProgress(c.id);return `<div class="person ${statusClass(c.status)}"><div class="name">${i+1}. ${c.code||'-'} • ${c.name}</div><div class="badges"><span class="badge">Month NOP: ${s.nop}</span><span class="badge">Month Premium: ${rupee(s.prem)}</span><span class="badge">Last: ${s.last?s.last.date:'No update'}</span></div><div class="meta">Last Remarks: ${s.last?.remarks||'-'}</div><div class="actions">${s.last?`<button class="btn mini good" onclick="waProgress('${s.last.id}')">Send WhatsApp</button>`:''}<button class="btn mini primary" onclick="openProgressModal();prCandidate.value='${c.id}'">Update</button></div></div>`}).join(''):'<div class="empty">Add candidates first.</div>';
+ prospectList.innerHTML=data.prospects.length?data.prospects.map((p,i)=>{const a=data.candidates.find(c=>c.id===p.advisorId);return `<div class="person"><div class="name">${i+1}. ${p.name}</div><div class="meta">Advisor: ${a?a.name:'-'} • Mobile: ${p.mobile||'-'} • Status: ${p.status}<br>${p.remarks||''}</div><div class="actions"><button class="btn mini" onclick="editProspect('${p.id}')">Edit</button><button class="btn mini good" onclick="waProspect('${p.id}')">WhatsApp</button><button class="btn mini danger" onclick="delProspect('${p.id}')">Delete</button></div></div>`}).join(''):'<div class="empty">No advisor prospects added yet.</div>';
+ stCandidates.textContent=data.candidates.length; stNop.textContent=data.progress.reduce((s,x)=>s+(+x.todayNop||0),0); stPremium.textContent=rupee(data.progress.reduce((s,x)=>s+(+x.todayPrem||0),0)); fillCandidateSelects();}
+function downloadWorkbook(rows,sheet,file){const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows),sheet);XLSX.writeFile(wb,file,{bookType:'xlsx'});}
+function exportCandidatesExcel(){downloadWorkbook(data.candidates.map((c,i)=>({SlNo:i+1,Name:c.name,Mobile:c.mobile,Age:c.age,AgencyCode:c.code,Status:statusText(c.status),Remarks:c.remarks,Created:c.created})),'Database','SK_Success_Team_Database.xlsx')}
+function exportProgressExcel(){downloadWorkbook(data.progress.map((p,i)=>{const c=data.candidates.find(x=>x.id===p.candidateId)||{};return {SlNo:i+1,Date:p.date,AgencyCode:c.code||'',AdvisorName:c.name||'',PolicyCommitment:p.commitNop,PremiumCommitment:p.commitPrem,TodayNOP:p.todayNop,TodayPremium:p.todayPrem,Remarks:p.remarks}}),'Progress','SK_Success_Team_Progress.xlsx')}
+function exportProspectsExcel(){downloadWorkbook(data.prospects.map((p,i)=>{const a=data.candidates.find(x=>x.id===p.advisorId)||{};return {SlNo:i+1,AdvisorName:a.name||'',AdvisorCode:a.code||'',ProspectName:p.name,Mobile:p.mobile,Status:p.status,Remarks:p.remarks,Date:p.date}}),'Prospects','SK_Success_Team_Prospects.xlsx')}
+function makePDF(title,headers,body,file){const {jsPDF}=window.jspdf; const doc=new jsPDF({orientation:'landscape'}); doc.setFontSize(16);doc.text(title,14,14); doc.autoTable({head:[headers],body,startY:22,styles:{fontSize:8,cellPadding:2},headStyles:{fillColor:[124,58,237]}}); doc.save(file)}
+function exportCandidatesPDF(){makePDF('SK Success Team - Database',['Sl','Name','Mobile','Age','Code','Status','Remarks'],data.candidates.map((c,i)=>[i+1,c.name,c.mobile,c.age,c.code,statusText(c.status),c.remarks]),'SK_Success_Team_Database.pdf')}
+function exportProgressPDF(){makePDF('SK Success Team - Progress',['Sl','Date','Code','Advisor','Commit NOP','Commit Premium','Today NOP','Today Premium','Remarks'],data.progress.map((p,i)=>{const c=data.candidates.find(x=>x.id===p.candidateId)||{};return [i+1,p.date,c.code||'',c.name||'',p.commitNop,p.commitPrem,p.todayNop,p.todayPrem,p.remarks]}),'SK_Success_Team_Progress.pdf')}
+function exportProspectsPDF(){makePDF('SK Success Team - Prospects',['Sl','Advisor','Code','Prospect','Mobile','Status','Remarks'],data.prospects.map((p,i)=>{const a=data.candidates.find(x=>x.id===p.advisorId)||{};return [i+1,a.name||'',a.code||'',p.name,p.mobile,p.status,p.remarks]}),'SK_Success_Team_Prospects.pdf')}
+renderAll();
+</script>
+</body>
+</html>
